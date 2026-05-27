@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(
+    135deg,
+    #aebf9f,
+    #cfc9a9,
+    #ddd0ba
+);
+
+    color: #3d405b;
+
+    font-family: "Fira Code", monospace;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: auto;
+
+    padding: 20px;
+}
+
+#terminal-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1200px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+/* Terminal Container */
+#terminal-container {
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    min-width: 700px;
+    max-width: 700px;
+    min-height: 500px;
+    max-height: 500px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    cursor: text;
+}
+
+#terminal::-webkit-scrollbar {
+    width: 6px;
+}
+
+#terminal::-webkit-scrollbar-thumb {
+    background: #cfc8ff;
+    border-radius: 10px;
+}
+
+#terminal::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Input */
+.input-line {
+    display: flex;
+    align-items: center;
+}
+.autocomplete-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 100%;
+}
+#commandInput, #inputMirror {
+    background: transparent;
+    border: none;
+    color: #7c7aa8;
+    font-size: 18px;
+    font-family: "Fira Code", monospace;
+    outline: none;
+    white-space: pre;
+}
+#inputMirror {
+    visibility: hidden;
+    position: absolute;
+    white-space: pre;
+}
+#autocompleteHint {
+    color: rgba(124, 122, 168, 0.4);
+    font-size: 18px;
+    position: absolute;
+    margin-left: 5px;
+    white-space: pre;
+    pointer-events: none;
+}
+.prompt {
+    color: #7c7aa8;
+    font-weight: bold;
+    margin-right: 5px;
+}
+input {
+    background: transparent;
+    border: none;
+    color: #7c7aa8;
+    font-family: "Fira Code", monospace;
+    font-size: 18px;
+    width: 100%;
+    outline: none;
+}
+
+/* Terminal Output Styling */
+.help-message {
+    opacity: 0.6;
+    font-style: italic;
+    padding-bottom: 10px;
+}
+.command-line {
+    margin-top: 10px;
+}
+.command-result {
+    margin-left: 20px;
+}
+.custom-link {
+    color: #7c7aa8 !important;
+    text-decoration: underline;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Command Bar (Button Panel) */
+#command-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    flex: 1 1 200px;
+    max-width: 250px;
+    align-self: stretch;
+}
+
+/* Buttons */
+#command-bar button {
+    background: #8b7cf6;
+    border: none;
+    color: #fff0f6;
+    font-family: "Fira Code", monospace;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+#command-bar button:hover {
+    background: #c6beff;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    #terminal-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #terminal-container {
+        width: 90%;
+        min-width: unset;
+        max-width: 100%;
+    }
+
+    #command-bar {
+        width: 100%;
+        max-width: 100%;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        margin-top: 20px;
+    }
+}
+#terminal-container {
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+#command-bar button {
+    border-radius: 12px;
+}
+
+.command-result {
+    line-height: 1.8;
+}
+
+.custom-link {
+    color: #7c7aa8 !important;
+}
